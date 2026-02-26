@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA CLIMATE | Precision HVAC Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for lightweight React-like state management -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        /* Hide Alpine elements before load to prevent flicker */
+        [x-cloak] {
+            display: none !important;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900"
+    x-data="{ isScrolled: false, mobileMenuOpen: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)">
+
+    <!-- Navigation -->
+    <nav :class="isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'"
+        class="fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" :class="isScrolled ? 'text-slate-900' : 'text-white'"
+                    class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                    <path d="M12 7v3" />
+                </svg>
+                <span :class="isScrolled ? 'text-slate-900' : 'text-white'" class="text-xl font-bold tracking-tight">
+                    AURA<span class="font-light">CLIMATE</span>
+                </span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#services" :class="isScrolled ? 'text-slate-600' : 'text-white/90'"
+                    class="text-sm font-medium hover:opacity-70 transition-opacity">Services</a>
+                <a href="#expertise" :class="isScrolled ? 'text-slate-600' : 'text-white/90'"
+                    class="text-sm font-medium hover:opacity-70 transition-opacity">Expertise</a>
+                <a href="#about" :class="isScrolled ? 'text-slate-600' : 'text-white/90'"
+                    class="text-sm font-medium hover:opacity-70 transition-opacity">About</a>
+                <button
+                    :class="isScrolled ? 'bg-slate-900 text-white hover:bg-slate-800' : 'bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20'"
+                    class="px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                    Book Service
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden" @click="mobileMenuOpen = !mobileMenuOpen">
+                <!-- Menu Icon -->
+                <svg x-show="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg"
+                    :class="isScrolled ? 'text-slate-900' : 'text-white'" class="w-6 h-6" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12" />
+                    <line x1="4" x2="20" y1="6" y2="6" />
+                    <line x1="4" x2="20" y1="18" y2="18" />
+                </svg>
+                <!-- Close (X) Icon -->
+                <svg x-show="mobileMenuOpen" x-cloak xmlns="http://www.w3.org/2000/svg"
+                    :class="isScrolled ? 'text-slate-900' : 'text-white'" class="w-6 h-6" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2" x-cloak
+            class="absolute top-full left-0 w-full bg-white shadow-lg py-6 px-6 flex flex-col gap-4 md:hidden">
+            <a href="#services" @click="mobileMenuOpen = false" class="text-slate-600 font-medium">Services</a>
+            <a href="#expertise" @click="mobileMenuOpen = false" class="text-slate-600 font-medium">Expertise</a>
+            <a href="#about" @click="mobileMenuOpen = false" class="text-slate-600 font-medium">About</a>
+            <button class="mt-4 w-full px-6 py-3 rounded-full bg-slate-900 text-white font-semibold">
+                Book Service
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2500"
+                alt="Clean architectural interior" class="w-full h-full object-cover object-center" />
+            <!-- Subtle gradient overlay for readability while keeping the image bright -->
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/50 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
+            <div class="max-w-2xl">
+                <p class="uppercase tracking-[0.2em] text-blue-200 text-xs font-bold mb-6 flex items-center gap-4">
+                    <span class="w-10 h-[1px] bg-blue-200"></span>
+                    Industrial Elegance. Absolute Comfort.
+                </p>
+                <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[1.1] mb-8">
+                    Perfect climate, <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60">by
+                        design.</span>
+                </h1>
+                <p class="text-lg text-slate-300 font-light mb-12 max-w-lg leading-relaxed">
+                    High-performance cooling and heating systems meticulously engineered for modern architectural
+                    spaces.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <!-- Glassmorphism CTA -->
+                    <button
+                        class="group relative px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-medium transition-all duration-300 flex items-center justify-center gap-3 overflow-hidden shadow-[0_8px_32px_0_rgba(0,0,0,0.1)]">
+                        <div
+                            class="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-400/0 via-blue-400/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]">
+                        </div>
+                        <span>Book a Consultation</span>
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <button
+                        class="px-8 py-4 rounded-full bg-transparent text-white font-medium transition-all duration-300 flex items-center justify-center gap-3 hover:text-blue-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            <path d="M14.05 2a9 9 0 0 1 8 7.94" />
+                            <path d="M14.05 6A5 5 0 0 1 18 10" />
+                        </svg>
+                        <span>1-800-CLIMATE</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Bento Grid -->
+    <section id="services" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+            <div class="mb-16 md:flex justify-between items-end">
+                <div class="max-w-xl">
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">Precision Services
+                    </h2>
+                    <p class="text-slate-500 text-lg font-light leading-relaxed">
+                        Comprehensive HVAC solutions tailored for sophisticated environments. We balance optimal
+                        performance with aesthetic discretion.
+                    </p>
+                </div>
+                <a href="#"
+                    class="hidden md:flex items-center gap-2 text-slate-900 font-semibold hover:text-blue-600 transition-colors pb-2 border-b-2 border-slate-900 hover:border-blue-600">
+                    View All Services
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[280px]">
+
+                <!-- Bento Item 1: Cooling (Large) -->
+                <div
+                    class="md:col-span-2 lg:col-span-2 row-span-1 md:row-span-2 rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group bg-slate-900 text-white">
+                    <div
+                        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1000')] opacity-40 mix-blend-overlay group-hover:scale-105 transition-transform duration-700 object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/90"></div>
+
+                    <div class="relative z-10 flex justify-between items-start">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/10 text-cyan-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+                                <path d="M17.5 8a2.5 2.5 0 1 1 2 2H2" />
+                                <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
+                            </svg>
+                        </div>
+                        <div
+                            class="px-4 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold backdrop-blur-md border border-cyan-500/20">
+                            Cool Air
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 mt-auto">
+                        <h3 class="text-2xl font-bold mb-3 tracking-tight">Advanced Cooling Architecture</h3>
+                        <p class="text-slate-300 font-light max-w-md text-sm leading-relaxed mb-6">
+                            Whisper-quiet, energy-efficient air conditioning systems designed to seamlessly integrate
+                            into your space while delivering uncompromising comfort.
+                        </p>
+                        <button
+                            class="flex items-center gap-2 text-cyan-400 text-sm font-semibold group-hover:gap-3 transition-all">
+                            Explore Cooling
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bento Item 2: Heating -->
+                <div
+                    class="md:col-span-1 lg:col-span-2 rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group bg-white shadow-sm border border-slate-100">
+                    <div
+                        class="absolute right-0 top-0 w-64 h-64 bg-amber-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/3 group-hover:opacity-70 transition-opacity">
+                    </div>
+
+                    <div class="relative z-10 flex justify-between items-start mb-12">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold mb-2 tracking-tight text-slate-900">Precision Heating</h3>
+                        <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                            Responsive warmth that adapts to your environment. High-efficiency furnaces and heat pumps.
+                        </p>
+                        <button
+                            class="flex items-center gap-2 text-amber-600 text-sm font-semibold group-hover:gap-3 transition-all">
+                            Learn More
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bento Item 3: Maintenance -->
+                <div
+                    class="md:col-span-1 rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group bg-slate-100 border border-slate-200/60 hover:bg-slate-200 transition-colors">
+                    <div class="relative z-10 flex justify-between items-start mb-8">
+                        <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10">
+                        <h3 class="text-lg font-bold mb-2 tracking-tight text-slate-900">Proactive Care</h3>
+                        <p class="text-slate-500 font-light text-sm leading-relaxed">
+                            Scheduled maintenance to ensure peak performance and longevity of your investment.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 4: Air Quality -->
+                <div
+                    class="md:col-span-1 rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group bg-white shadow-sm border border-slate-100">
+                    <div class="absolute bottom-0 right-0 w-40 h-40 bg-blue-50 rounded-full blur-2xl opacity-60"></div>
+                    <div class="relative z-10 flex justify-between items-start mb-8">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7 2.9 7 2.9s-2.15 5.25-2.29 6.16C3.57 10.01 3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+                                <path d="M12.56 6.6A10.97 10.97 0 0 1 14 8.5c.64.9 1 2 1 3.16 0 1.68-.79 3.1-2 4.03" />
+                                <path d="M20 12.25c0 2.22-1.8 4.05-4 4.05-.4 0-.78-.06-1.14-.17" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10">
+                        <h3 class="text-lg font-bold mb-2 tracking-tight text-slate-900">Air Purification</h3>
+                        <p class="text-slate-500 font-light text-sm leading-relaxed">
+                            Hospital-grade filtration and humidity control for pristine indoor air quality.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Feature Section -->
+    <section id="expertise" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1">
+                <div class="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1200"
+                        alt="Modern minimalist interior with perfect climate" class="w-full h-full object-cover" />
+                    <div
+                        class="absolute bottom-8 left-8 right-8 p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white shadow-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-3 5.99-5.11a2 2 0 0 1 2.02-.01C15 2 17 4 19 5a1 1 0 0 1 1 1z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900">Aura Certified</p>
+                                <p class="text-xs text-slate-500">10-Year Comprehensive Warranty</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 space-y-10">
+                <div>
+                    <p class="uppercase tracking-[0.2em] text-slate-400 text-xs font-bold mb-4">The Standard of
+                        Excellence</p>
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-6">
+                        Engineered for those who notice the details.
+                    </h2>
+                    <p class="text-slate-500 text-lg font-light leading-relaxed">
+                        We believe your climate control system shouldn't just be felt—it should perform silently and
+                        reliably in the background of your life. Our technicians are master craftsmen, trained to handle
+                        high-end equipment with meticulous care.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Feature 1 -->
+                    <div class="flex gap-4">
+                        <div class="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Architectural Integration</h4>
+                            <p class="text-sm text-slate-500 font-light">Discreet vents and thermostat placements that
+                                complement your interior design.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="flex gap-4">
+                        <div class="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Smart Climate Intelligence</h4>
+                            <p class="text-sm text-slate-500 font-light">App-controlled ecosystems that learn your
+                                routines and optimize energy usage.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="flex gap-4">
+                        <div class="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">White-Glove Installation</h4>
+                            <p class="text-sm text-slate-500 font-light">Spotless workspaces, protective gear, and
+                                absolute respect for your property.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    class="px-8 py-4 rounded-full bg-slate-900 text-white font-medium hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20">
+                    Discover Our Process
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-slate-950 pt-20 pb-10 text-slate-400">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                            <path d="M12 7v3" />
+                        </svg>
+                        <span class="text-lg font-bold tracking-tight text-white">
+                            AURA<span class="font-light">CLIMATE</span>
+                        </span>
+                    </div>
+                    <p class="text-sm font-light leading-relaxed max-w-sm">
+                        Redefining the standard of indoor comfort. High-end HVAC design, installation, and maintenance
+                        for discerning residential and commercial properties.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Services</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Advanced Cooling</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Precision Heating</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Air Purification</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Proactive Maintenance</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Contact</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li>1-800-CLIMATE</li>
+                        <li>hello@auraclimate.com</li>
+                        <li>100 Avenue of the Americas<br />New York, NY 10013</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light">
+                <p>&copy; 2024 Aura Climate Engineering. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
